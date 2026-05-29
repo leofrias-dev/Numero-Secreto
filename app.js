@@ -1,16 +1,16 @@
 alert("Boas vindas ao jogo do número secreto!");
-
-let numeroSecreto = 2;
+let numeroMaximo = 5000; // define o número máximo para o número secreto
+let numeroSecreto = parseInt(Math.random() * numeroMaximo + 1); // gera um número aleatório entre 1 e 5000
 let chute;
 let tentativas = 1;
 
 // enquanto o chute for diferente do número secreto, continue pedindo um novo chute
 while (chute != numeroSecreto) {
-    chute = prompt("Digite um número entre 0 e 10:");
+    chute = prompt(`Digite um número entre 1 e ${numeroMaximo}:`);
 
     //se chute for igual ao número secreto
     if(chute == numeroSecreto) {
-        alert(`Parabéns, você acertou o número secreto ${numeroSecreto} com ${tentativas} tentativas!`);
+        break; // para sair do loop
     } else {
         // para saber se o número secreto é maior ou menor do que o chute
         if (numeroSecreto > chute) {
@@ -22,3 +22,8 @@ while (chute != numeroSecreto) {
         tentativas++;
     }
 }
+
+// tentativas é maior do que 1? se sim, pluraliza a palavra "tentativa"
+let palavraTentativa = tentativas > 1 ? "tentativas" : "tentativa";
+
+alert(`Parabéns! Você acertou o número secreto ${numeroSecreto} com ${tentativas} ${palavraTentativa}!`);
